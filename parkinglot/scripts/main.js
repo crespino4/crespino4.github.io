@@ -202,7 +202,7 @@ function refreshParkedCalls(){
             view.hideLoader();
 
             clientApp.alerting.setAttentionCount(parkedCalls.length);
-            
+
             if(parkedCalls.length <= 0){
                 view.showBlankParkedCalls();
             }else{
@@ -271,7 +271,7 @@ function parseAppParameters(queryString) {
             if (currParam[0] === 'gcLangTag') {
                 appParams.gcLangTag = currParam[1];
             } else if (currParam[0] === 'gcHostOrigin') {
-                appParams.gcHostOrigin = currParam[1];
+                appParams.gcHostOrigin = decodeURIComponent(currParam[1]);
             } else if (currParam[0] === 'gcTargetEnv') {
                 appParams.gcTargetEnv = currParam[1];
             } else if (currParam[0] === 'gcConversationId') {
