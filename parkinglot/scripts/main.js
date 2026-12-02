@@ -252,6 +252,7 @@ client.updateAuthPopupConfiguration({
   "popupTimeout": 60000,
   "autoClosePopup": true,
   "autoClosePopupDelay": 3000,
+  "notifyPopup": true,
   "useWindowReplace": false
 });
 
