@@ -1,25 +1,29 @@
 /* eslint-disable no-undef */
 import view from './view.js';
 
-const platformClient = require('platformClient');
-const client = platformClient.ApiClient.instance;
+const ClientAppSDK = require('purecloud-client-app-sdk');
+let clientApp = null;
+
+const PlatformClient = require('platformClient');
+let platformClient = PlatformClient.ApiClient.instance;
 
 // OAuth
 const redirectUri = window.location.origin + window.location.pathname.replace('index.html', 'auth_popup.html');
 const clientId = 'a6ff82f4-0296-4f05-9a4f-b81a7edaa22e';
-
-var selectedQueueId = '';
-var selectedQueueName = '';
+//let codeVerifier = platformClient.generatePKCECodeVerifier(128);
+//let codeChallenge = await platformClient.computePKCECodeChallenge(codeVerifier);
 
 // API instances
-const analyticsApi = new platformClient.AnalyticsApi();
-const conversationsApi = new platformClient.ConversationsApi();
-const usersApi = new platformClient.UsersApi();
-const notificationsApi = new platformClient.NotificationsApi();
-const routingApi = new platformClient.RoutingApi();
+const analyticsApi = new PlatformClient.AnalyticsApi();
+const conversationsApi = new PlatformClient.ConversationsApi();
+const usersApi = new PlatformClient.UsersApi();
+const notificationsApi = new PlatformClient.NotificationsApi();
+const routingApi = new PlatformClient.RoutingApi();
 
 // User Values
 let userId = null;
+let selectedQueueId = '';
+let selectedQueueName = '';
 
 /**
  * Get queues
@@ -240,56 +244,125 @@ function setQueueListener(){
         });
 }
 
+function parseAppParameters(queryString) {
+    console.log("Interaction App Query String: " + queryString);
 
-// Initial Setup
-let codeVerifier = client.generatePKCECodeVerifier(128);
-let codeChallenge = await client.computePKCECodeChallenge(codeVerifier);
+    let appParams = {
+        gcLangTag: null,
+        gcHostOrigin: null,
+        gcTargetEnv: null,
+        gcConversationId: null,
+        gcWorkitemId: null,
+        gcInteractionId: null,
+        gcInteractionType: null,
+        gcUsePopupAuth: null
+    };
 
-client.setPersistSettings(true, 'parkinglot');
 
-client.updateAuthPopupConfiguration({
-  "usePopup": true,
-  "popupTimeout": 60000,
-  "autoClosePopup": true,
-  "autoClosePopupDelay": 3000,
-  "notifyPopup": true,
-  "useWindowReplace": false
-});
+    if ( queryString.length != 0 ) {
+        const pairs = queryString.split('&');
 
-// Set AuthPopupStatus handler
-// Update UI based on status
-client.onAuthPopupStatus = (status, msg, identifier) => {
-    console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
-    // status == "INIT": Authentication Popup in progress -> sets UI
-    // status == "ERROR" | "AUTH_ERROR" | "TIMEOUT" : Authentication Error -> sets UI
-    // status == "AUTHENTICATED" : Authentication Success -> sets UI
-    // status == "ABORTED" : Authentication Aborted -> sets UI
-    // status == "REDIRECTING" : About to replace location url -> sets UI
-}
+        for (var i = 0; i < pairs.length; i++)
+        {
+            var currParam = pairs[i].split('=');
 
-client.loginPKCEGrant(clientId, redirectUri)
-    .then((data) => {
-        console.log(data);
+            if (currParam[0] === 'gcLangTag') {
+                appParams.gcLangTag = currParam[1];
+            } else if (currParam[0] === 'gcHostOrigin') {
+                appParams.gcHostOrigin = currParam[1];
+            } else if (currParam[0] === 'gcTargetEnv') {
+                appParams.gcTargetEnv = currParam[1];
+            } else if (currParam[0] === 'gcConversationId') {
+                appParams.gcConversationId = currParam[1];
+            } else if (currParam[0] === 'gcWorkitemId') {
+                appParams.gcWorkitemId = currParam[1];
+            } else if (currParam[0] === 'gcInteractionId') {
+                appParams.gcInteractionId = currParam[1];
+            } else if (currParam[0] === 'gcInteractionType') {
+                appParams.gcInteractionType = currParam[1];
+            } else if (currParam[0] === 'gcUsePopupAuth') {
+                appParams.gcUsePopupAuth = currParam[1];
+            } else if (currParam[0] === 'state') {
+                console.log("Found 'state' query parameter from implicit grant redirect");
+                var stateValue = currParam[1];
+                console.log("state = " + stateValue);
+                var stateValueDecoded = decodeURIComponent(stateValue);
+                console.log("decoded state = " + stateValueDecoded);
+                appParams = parseAppParameters(decodeURIComponent(stateValueDecoded));
+            }
+        }
+    }
 
-        // Get User Info
-        return usersApi.getUsersMe();
-    })
-    .then((me) => {
-        userId = me.id;
-        return getQueues();
-    })
-    .then(() => {
-        // Get Available Parked Calls
-        return refreshParkedCalls();
-    })
-    .then(() => {
-        // Set up queue listener
-        return setQueueListener();
-    })
-    .catch((err) => {
-        console.log(err);
+    return appParams;
+};
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Parse the query string for integration parameters
+    var integrationQueryString = "";
+    if ( window.location.search.length !== 0 ) {
+        integrationQueryString = window.location.search.substring(1);
+    } else if ( window.location.hash.length !== 0 ) {
+        integrationQueryString = window.location.hash.substring(1);
+    }
+    var appParams = parseAppParameters(integrationQueryString);
+
+    // Initialize the Client App SDK
+    clientApp = new ClientApp({
+        gcHostOrigin: appParams.gcHostOrigin,
+        gcTargetEnv: appParams.gcTargetEnv
     });
 
-// Global assignment
-window.assignParkedCallToAgent = assignParkedCallToAgent;
-window.refreshParkedCalls = refreshParkedCalls;
+
+    platformClient.setPersistSettings(true, 'parkinglot');
+    platformClient.setEnvironment(clientApp.getEnvironment());
+
+    // PKCE & Popup Auth Setup
+
+    platformClient.updateAuthPopupConfiguration({
+    "usePopup": true,
+    "popupTimeout": 60000,
+    "autoClosePopup": true,
+    "autoClosePopupDelay": 3000,
+    "notifyPopup": true,
+    "useWindowReplace": false
+    });
+
+    // Set AuthPopupStatus handler
+    // Update UI based on status
+    platformClient.onAuthPopupStatus = (status, msg, identifier) => {
+        console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
+        // status == "INIT": Authentication Popup in progress -> sets UI
+        // status == "ERROR" | "AUTH_ERROR" | "TIMEOUT" : Authentication Error -> sets UI
+        // status == "AUTHENTICATED" : Authentication Success -> sets UI
+        // status == "ABORTED" : Authentication Aborted -> sets UI
+        // status == "REDIRECTING" : About to replace location url -> sets UI
+    }
+
+    platformClient.loginPKCEGrant(clientId, redirectUri, { state: integrationQueryString })
+        .then((data) => {
+            console.log(data);
+
+            // Get User Info
+            return usersApi.getUsersMe();
+        })
+        .then((me) => {
+            userId = me.id;
+            return getQueues();
+        })
+        .then(() => {
+            // Get Available Parked Calls
+            return refreshParkedCalls();
+        })
+        .then(() => {
+            // Set up queue listener
+            return setQueueListener();
+        })
+        .catch((err) => {
+            console.log(err);
+        });
+
+    // Global assignment
+    window.assignParkedCallToAgent = assignParkedCallToAgent;
+    window.refreshParkedCalls = refreshParkedCalls;
+});
