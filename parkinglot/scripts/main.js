@@ -245,6 +245,22 @@ function setQueueListener(){
 let codeVerifier = client.generatePKCECodeVerifier(128);
 let codeChallenge = await client.computePKCECodeChallenge(codeVerifier);
 
+client.updateAuthPopupConfiguration({
+  "usePopup": true,
+  "popupTimeout": 60000
+});
+
+// Set AuthPopupStatus handler
+// Update UI based on status
+client.onAuthPopupStatus = (status, msg, identifier) => {
+    console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
+    // status == "INIT": Authentication Popup in progress -> sets UI
+    // status == "ERROR" | "AUTH_ERROR" | "TIMEOUT" : Authentication Error -> sets UI
+    // status == "AUTHENTICATED" : Authentication Success -> sets UI
+    // status == "ABORTED" : Authentication Aborted -> sets UI
+    // status == "REDIRECTING" : About to replace location url -> sets UI
+}
+
 client.loginPKCEGrant(clientId, redirectUri)
     .then((data) => {
         console.log(data);
