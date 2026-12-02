@@ -248,6 +248,8 @@ let codeChallenge = await client.computePKCECodeChallenge(codeVerifier);
 client.updateAuthPopupConfiguration({
   "usePopup": true,
   "popupTimeout": 60000,
+  "autoClosePopup": true,
+  "autoClosePopupDelay": 3000,
   "useWindowReplace": true
 });
 
