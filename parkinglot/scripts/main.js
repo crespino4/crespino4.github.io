@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // PKCE & Popup Auth Setup
 
     platformClient.updateAuthPopupConfiguration({
-    "usePopup": true,
+    "usePopup": appParams.gcUsePopupAuth === 'true',
     "popupTimeout": 60000,
     "autoClosePopup": true,
     "autoClosePopupDelay": 3000,
