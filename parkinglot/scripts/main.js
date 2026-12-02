@@ -201,6 +201,8 @@ function refreshParkedCalls(){
             view.clearParkedCallContainer();
             view.hideLoader();
 
+            clientApp.alerting.setAttentionCount(parkedCalls.length);
+            
             if(parkedCalls.length <= 0){
                 view.showBlankParkedCalls();
             }else{
@@ -332,12 +334,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // Update UI based on status
     platformClient.onAuthPopupStatus = (status, msg, identifier) => {
         console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
-        clientApp.showToastPopup('Authentication Status', `status=${status}`, {
+        clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
             "type": "info",
             "timeout": 3000,
             "showCloseButton": true
         });
-        
+
         // status == "INIT": Authentication Popup in progress -> sets UI
         // status == "ERROR" | "AUTH_ERROR" | "TIMEOUT" : Authentication Error -> sets UI
         // status == "AUTHENTICATED" : Authentication Success -> sets UI
