@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
         console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
         clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
             "type": "info",
-            "timeout": 3000,
+            "timeout": 5,
             "showCloseButton": true
         });
 
