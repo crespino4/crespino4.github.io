@@ -5,7 +5,7 @@ const platformClient = require('platformClient');
 const client = platformClient.ApiClient.instance;
 
 // OAuth
-const redirectUri = window.location.origin + window.location.pathname;
+const redirectUri = window.location.origin + window.location.pathname.replace('index.html', 'auth_popup.html');
 const clientId = 'a6ff82f4-0296-4f05-9a4f-b81a7edaa22e';
 
 var selectedQueueId = '';
