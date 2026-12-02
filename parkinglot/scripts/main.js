@@ -245,12 +245,14 @@ function setQueueListener(){
 let codeVerifier = client.generatePKCECodeVerifier(128);
 let codeChallenge = await client.computePKCECodeChallenge(codeVerifier);
 
+client.setPersistSettings(true, 'parkinglot');
+
 client.updateAuthPopupConfiguration({
   "usePopup": true,
   "popupTimeout": 60000,
   "autoClosePopup": true,
   "autoClosePopupDelay": 3000,
-  "useWindowReplace": true
+  "useWindowReplace": false
 });
 
 // Set AuthPopupStatus handler
