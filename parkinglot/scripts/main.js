@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var appParams = parseAppParameters(integrationQueryString);
 
     // Initialize the Client App SDK
-    clientApp = new ClientApp({
+    clientApp = new ClientAppSDK({
         gcHostOrigin: appParams.gcHostOrigin,
         gcTargetEnv: appParams.gcTargetEnv
     });
