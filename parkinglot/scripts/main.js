@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 import view from './view.js';
 
-const ClientAppSDK = require('purecloud-client-app-sdk');
+const ClientAppSDK = window.purecloud.apps.ClientApp;;
 let clientApp = null;
 
 const PlatformClient = require('platformClient');
