@@ -8,7 +8,7 @@ const PlatformClient = require('platformClient');
 let platformClient = PlatformClient.ApiClient.instance;
 
 // OAuth
-const redirectUri = window.location.origin + window.location.pathname.replace('index.html', 'auth_popup.html');
+let redirectUri = window.location.origin + window.location.pathname;
 const clientId = 'a6ff82f4-0296-4f05-9a4f-b81a7edaa22e';
 //let codeVerifier = platformClient.generatePKCECodeVerifier(128);
 //let codeChallenge = await platformClient.computePKCECodeChallenge(codeVerifier);
@@ -320,31 +320,35 @@ document.addEventListener('DOMContentLoaded', function () {
     platformClient.setEnvironment(clientApp.gcEnvironment);
 
     // PKCE & Popup Auth Setup
+    if (appParams.gcUsePopupAuth === 'true') {
 
-    platformClient.updateAuthPopupConfiguration({
-    "usePopup": appParams.gcUsePopupAuth === 'true',
-    "popupTimeout": 60000,
-    "autoClosePopup": true,
-    "autoClosePopupDelay": 3000,
-    "notifyPopup": true,
-    "useWindowReplace": false
-    });
+        redirectUri = redirectUri.replace("index.html", "auth_popup.html");
 
-    // Set AuthPopupStatus handler
-    // Update UI based on status
-    platformClient.onAuthPopupStatus = (status, msg, identifier) => {
-        console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
-        clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
-            "type": "info",
-            "timeout": 5,
-            "showCloseButton": true
+        platformClient.updateAuthPopupConfiguration({
+            "usePopup": appParams.gcUsePopupAuth === 'true',
+            "popupTimeout": 60000,
+            "autoClosePopup": true,
+            "autoClosePopupDelay": 3000,
+            "notifyPopup": true,
+            "useWindowReplace": false
         });
 
-        // status == "INIT": Authentication Popup in progress -> sets UI
-        // status == "ERROR" | "AUTH_ERROR" | "TIMEOUT" : Authentication Error -> sets UI
-        // status == "AUTHENTICATED" : Authentication Success -> sets UI
-        // status == "ABORTED" : Authentication Aborted -> sets UI
-        // status == "REDIRECTING" : About to replace location url -> sets UI
+        // Set AuthPopupStatus handler
+        // Update UI based on status
+        platformClient.onAuthPopupStatus = (status, msg, identifier) => {
+            // status == "INIT": Authentication Popup in progress -> sets UI
+            // status == "ERROR" | "AUTH_ERROR" | "TIMEOUT" : Authentication Error -> sets UI
+            // status == "AUTHENTICATED" : Authentication Success -> sets UI
+            // status == "ABORTED" : Authentication Aborted -> sets UI
+            // status == "REDIRECTING" : About to replace location url -> sets UI
+
+            console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
+            clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
+                "type": "info",
+                "timeout": 5,
+                "showCloseButton": true
+            });
+        }
     }
 
     platformClient.loginPKCEGrant(clientId, redirectUri, { state: integrationQueryString })
