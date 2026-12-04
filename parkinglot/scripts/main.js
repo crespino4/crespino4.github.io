@@ -257,7 +257,8 @@ function parseAppParameters(queryString) {
         gcWorkitemId: null,
         gcInteractionId: null,
         gcInteractionType: null,
-        gcUsePopupAuth: null
+        gcUsePopupAuth: null,
+        gcPopupAuthTimeout: null
     };
 
 
@@ -284,6 +285,8 @@ function parseAppParameters(queryString) {
                 appParams.gcInteractionType = currParam[1];
             } else if (currParam[0] === 'gcUsePopupAuth') {
                 appParams.gcUsePopupAuth = currParam[1];
+            } else if (currParam[0] === 'gcPopupAuthTimeout') {
+                appParams.gcPopupAuthTimeout = currParam[1];
             } else if (currParam[0] === 'state') {
                 console.log("Found 'state' query parameter from implicit grant redirect");
                 var stateValue = currParam[1];
@@ -324,11 +327,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
         redirectUri = redirectUri.replace("index.html", "auth_popup.html");
 
+        const popupLeft = Math.round((screen.width - 600) / 2);
+        const popupTop = Math.round((screen.height - 600) / 2);
+
         platformClient.updateAuthPopupConfiguration({
             "usePopup": appParams.gcUsePopupAuth === 'true',
-            "popupTimeout": 60000,
+            "popupTimeout": appParams.gcPopupAuthTimeout ? appParams.gcPopupAuthTimeout * 1000 : 60000,
             "autoClosePopup": true,
-            "autoClosePopupDelay": 3000,
+            "autoClosePopupDelay": 1000,
+            "popupTarget": "_blank",
+            "popupWindowFeatures": `width=600,height=600,left=${popupLeft},top=${popupTop}`,
             "notifyPopup": true,
             "useWindowReplace": false
         });
@@ -370,8 +378,12 @@ document.addEventListener('DOMContentLoaded', function () {
             // Set up queue listener
             return setQueueListener();
         })
+        .then(() => {
+            document.getElementById('init-overlay').remove();
+        })
         .catch((err) => {
             console.log(err);
+            document.getElementById('retry-auth').style.display = '';
         });
 
     // Global assignment
