@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', function () {
         redirectUri = redirectUri.replace("index.html", "auth_popup.html");
 
         const popupLeft = Math.round(window.screenX + ((window.outerWidth - 600) / 2));
-        const popupTop = Math.round((Window.screenY + ((window.outerHeight - 600) / 2));
+        const popupTop = Math.round(Window.screenY + ((window.outerHeight - 600) / 2));
 
         platformClient.updateAuthPopupConfiguration({
             "usePopup": appParams.gcUsePopupAuth === 'true',
