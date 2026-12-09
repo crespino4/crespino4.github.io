@@ -396,4 +396,5 @@ document.addEventListener('DOMContentLoaded', function () {
     // Global assignment
     window.assignParkedCallToAgent = assignParkedCallToAgent;
     window.refreshParkedCalls = refreshParkedCalls;
+    window.retryAuth = retryAuth;
 });
