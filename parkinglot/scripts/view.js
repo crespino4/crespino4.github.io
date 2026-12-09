@@ -9,7 +9,7 @@ parkedCallBoxTemplate.innerHTML =
     <p>On Queue: <span class="parkedCall-duration"></span></p>
     <p>ANI: <strong><span class="parkedCall-ani"></span></strong></p>
     <p>DNIS: <strong><span class="parkedCall-dnis"></span></strong></p>
-    <gux-button accent="primary" class="btn-assign">Assign To Me</gux-button>
+    <gux-button accent="secondary" class="btn-assign">Assign To Me</gux-button>
 </div>`;
 
 export default {
