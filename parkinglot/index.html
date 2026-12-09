@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@genesys/spark-components@4/dist/spark-components/spark-components.esm.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/genesys-spark-components/dist/genesys-webcomponents/genesys-webcomponents.esm.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/genesys-spark-components/dist/genesys-webcomponents/genesys-webcomponents.css">
   <link rel="stylesheet" href="./styles/main.css">
 
   <script src="https://sdk-cdn.mypurecloud.com/client-apps/2.6.7/purecloud-client-app-sdk.js"></script>
@@ -25,12 +26,10 @@
     <p>Select a queue and pick a call to retrieve.</p>
   </header>
   <section class="controls">
-    <gux-form-field-select>
-      <gux-dropdown slot="input" id="queueList">
-        <gux-listbox aria-label="Queues"></gux-listbox>
-      </gux-dropdown>
-      <label slot="label">Queue</label>
-    </gux-form-field-select>
+    <label for="queueList">Queue</label>
+    <gux-dropdown id="queueList">
+      <gux-listbox aria-label="Queues"></gux-listbox>
+    </gux-dropdown>
     <gux-button accent="primary" onclick="refreshParkedCalls();">
       <gux-icon icon-name="fa/refresh-regular" decorative></gux-icon>
       <span>Refresh</span>
