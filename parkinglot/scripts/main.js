@@ -47,12 +47,17 @@ function getQueues(){
 }
 
 function addQueue(queue){
-    var queueList = document.getElementById("queueList");
+    let listbox = document.querySelector('#queueList gux-listbox') || (() => {
+        const lb = document.createElement('gux-listbox');
+        lb.setAttribute('aria-label', 'Queues');
+        document.getElementById('queueList').appendChild(lb);
+        return lb;
+    })();
 
-    var option = document.createElement("option");
-    option.text = queue.name;
-    option.value = queue.id;
-    queueList.options.add(option);
+    const option = document.createElement('gux-option');
+    option.setAttribute('value', queue.id);
+    option.textContent = queue.name;
+    listbox.appendChild(option);
 }
 
 /**
@@ -63,7 +68,8 @@ function addQueue(queue){
 function getParkedCallsFromQueue(){
     var queueList = document.getElementById('queueList');
     selectedQueueId = queueList.value;
-    selectedQueueName = queueList.innerText;
+    const selectedOption = queueList.querySelector(`gux-option[value="${selectedQueueId}"]`);
+    selectedQueueName = selectedOption ? selectedOption.textContent : '';
 
     let intervalTo = moment().utc().add(1, 'h');
     let intervalFrom = intervalTo.clone().subtract(7, 'days');
@@ -389,6 +395,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(() => {
             // Get Available Parked Calls
+            document.getElementById('queueList').addEventListener('change', refreshParkedCalls);
             return refreshParkedCalls();
         })
         .then(() => {

@@ -5,23 +5,11 @@ const noparkedCallText = document.getElementById('no-parkedcalls');
 
 let parkedCallBoxTemplate = document.createElement('template');
 parkedCallBoxTemplate.innerHTML =
-`<div class="box">
-    <article class="media">
-    <div class="media-content">
-        <div class="content">
-        <p>
-            On Queue: <small><span class="parkedCall-duration">31m</span></small>
-            <br>
-            ANI: <strong><span class="parkedCall-ani">tel:</span></strong>
-            <br>
-            DNIS: <strong><span class="parkedCall-dnis">tel:</span></strong>
-        </p>
-        </div>
-        <div>
-            <a class="button is-dark btn-assign" onclick="assignparkedCallToAgent()">Assign To Me</a>
-        </div>
-    </div>
-    </article>
+`<div class="parked-call-card">
+    <p>On Queue: <span class="parkedCall-duration"></span></p>
+    <p>ANI: <strong><span class="parkedCall-ani"></span></strong></p>
+    <p>DNIS: <strong><span class="parkedCall-dnis"></span></strong></p>
+    <gux-button accent="primary" class="btn-assign">Assign To Me</gux-button>
 </div>`;
 
 export default {
@@ -76,9 +64,8 @@ export default {
      * @param {String} text Loading Text
      */
     showLoader(text){
-        loader.style.display = 'block';
+        loader.style.display = 'flex';
         parkedCallContainer.style.display = 'none';
-
         loaderText.textContent = text ? text : 'Loading...';
     },
 
@@ -88,7 +75,6 @@ export default {
     hideLoader(){
         loader.style.display = 'none';
         parkedCallContainer.style.display = 'block';
-
     },
 
     /**

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://kit.fontawesome.com/7504dad015.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./styles/main.css">
+
+  <script src="https://sdk-cdn.mypurecloud.com/client-apps/2.6.7/purecloud-client-app-sdk.js"></script>
+  <script src="https://sdk-cdn.mypurecloud.com/javascript/latest/purecloud-platform-client-v2.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+  <script type="module" src="./scripts/main.js"></script>
+
+  <title>Parked Calls</title>
+</head>
+<body>
+  <div id="init-overlay" style="position:fixed;inset:0;background:rgba(128,128,128,1.0);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+    <p style="color:white;font-size:1rem;">Please ensure popup windows are allowed for this site.</p>
+    <button id="retry-auth" onclick="retryAuth()" class="button is-primary" style="display:none;">Retry Authentication</button>
+  </div>
+  <section class="hero is-dark">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">
+          Parked Calls
+        </h1>
+        <h2 class="subtitle">
+          Select a queue and pick a call to retrieve.
+        </h2>
+      </div>
+    </div>
+  </section>
+  <section style="margin: 10px;">
+      <div class="select is-outlined is-fullwidth">
+        <select class="is-fullwidth" id="queueList" onchange="refreshParkedCalls();"></select>
+      </div>
+      <a onclick="refreshParkedCalls();" class="button is-primary is-outlined is-fullwidth">
+        <span>Refresh</span>&nbsp;<i class="fa fa-refresh" aria-hidden="true"></i>
+      </a>
+  </section>
+  <section id="loader-icon">
+      <div>
+        <i class="fas fa-cog fa-spin"></i>
+        <br>
+        <span id="loader-text">Loading...</span>
+      </div>
+  </section>
+  <section id="no-parkedcalls" style="display: none;">
+    <div>No parked calls currently in queue</div>
+  </section>
+  <section id="parkedcall-container">
+
+  </section>
+</body>
+</html>
