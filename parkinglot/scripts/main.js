@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         platformClient.updateAuthPopupConfiguration({
             "usePopup": appParams.gcUsePopupAuth === 'true',
-            "popupTimeout": appParams.gcPopupAuthTimeout ? appParams.gcPopupAuthTimeout * 1000 : 60000,
+            "popupTimeout": appParams.gcPopupAuthTimeout ? appParams.gcPopupAuthTimeout * 1000 : 30000,
             "autoClosePopup": true,
             "autoClosePopupDelay": 1000,
             "popupTarget": "_blank",
