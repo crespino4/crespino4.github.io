@@ -47,17 +47,10 @@ function getQueues(){
 }
 
 function addQueue(queue){
-    let listbox = document.querySelector('#queueList gux-listbox') || (() => {
-        const lb = document.createElement('gux-listbox');
-        lb.setAttribute('aria-label', 'Queues');
-        document.getElementById('queueList').appendChild(lb);
-        return lb;
-    })();
-
     const option = document.createElement('gux-option');
     option.setAttribute('value', queue.id);
     option.textContent = queue.name;
-    listbox.appendChild(option);
+    document.querySelector('#queueList gux-listbox').appendChild(option);
 }
 
 /**
