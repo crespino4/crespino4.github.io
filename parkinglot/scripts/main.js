@@ -23,6 +23,7 @@ const routingApi = new PlatformClient.RoutingApi();
 // User Values
 let userId = null;
 let selectedQueueId = '';
+let originalUrl = null;
 let selectedQueueName = '';
 
 /**
@@ -299,9 +300,15 @@ function parseAppParameters(queryString) {
     }
 
     return appParams;
-};
+}
+
+function retryAuth(){
+    window.location.href = originalUrl;
+}
 
 document.addEventListener('DOMContentLoaded', function () {
+
+    originalUrl = window.location.href;
 
     // Parse the query string for integration parameters
     var integrationQueryString = "";
