@@ -30,19 +30,14 @@
     <gux-dropdown id="queueList">
       <gux-listbox aria-label="Queues"></gux-listbox>
     </gux-dropdown>
-    <gux-button accent="primary" onclick="refreshParkedCalls();">
-      <gux-icon icon-name="fa/refresh-regular" decorative></gux-icon>
-      <span>Refresh</span>
-    </gux-button>
+    <gux-button accent="primary" onclick="refreshParkedCalls();">Refresh</gux-button>
   </section>
   <section id="loader-icon" style="display:none;">
     <gux-radial-loading context="modal" id="loader-spinner"></gux-radial-loading>
     <span id="loader-text">Loading...</span>
   </section>
   <section id="no-parkedcalls" style="display: none;">
-    <gux-blank-state>
-      <span slot="title">No parked calls currently in queue</span>
-    </gux-blank-state>
+    <p>No parked calls currently in queue</p>
   </section>
   <section id="parkedcall-container">
   </section>

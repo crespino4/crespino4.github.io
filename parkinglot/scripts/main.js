@@ -388,7 +388,10 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(() => {
             // Get Available Parked Calls
-            document.getElementById('queueList').addEventListener('change', refreshParkedCalls);
+            const queueList = document.getElementById('queueList');
+            const firstOption = queueList.querySelector('gux-option');
+            if (firstOption) queueList.value = firstOption.getAttribute('value');
+            queueList.addEventListener('change', refreshParkedCalls);
             return refreshParkedCalls();
         })
         .then(() => {
