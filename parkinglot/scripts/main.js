@@ -317,6 +317,16 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if ( window.location.hash.length !== 0 ) {
         integrationQueryString = window.location.hash.substring(1);
     }
+
+    if ( integrationQueryString.length === 0 ) {
+        const storedUrl = localStorage.getItem('originalUrl');
+        if ( storedUrl ) {
+            window.location.href = storedUrl;
+            return;
+        }
+    } else {
+        localStorage.setItem('originalUrl', originalUrl);
+    }
     var appParams = parseAppParameters(integrationQueryString);
 
     // Initialize the Client App SDK
