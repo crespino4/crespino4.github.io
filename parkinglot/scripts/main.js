@@ -368,11 +368,11 @@ document.addEventListener('DOMContentLoaded', function () {
             // status == "REDIRECTING" : About to replace location url -> sets UI
 
             console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
-            clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
-                "type": "info",
-                "timeout": 5,
-                "showCloseButton": true
-            });
+            // clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
+            //     "type": "info",
+            //     "timeout": 5,
+            //     "showCloseButton": true
+            // });
         }
     }
 
