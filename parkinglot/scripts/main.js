@@ -303,6 +303,9 @@ function parseAppParameters(queryString) {
 }
 
 function retryAuth(){
+    document.getElementById('auth-title').style.display = '';
+    document.getElementById('auth-spinner').style.display = '';
+    document.getElementById('retry-auth').style.display = 'none';
     window.location.href = originalUrl;
 }
 
@@ -404,6 +407,8 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch((err) => {
             console.log(err);
+            document.getElementById('auth-title').style.display = 'none';
+            document.getElementById('auth-spinner').style.display = 'none';
             document.getElementById('retry-auth').style.display = '';
         });
 
