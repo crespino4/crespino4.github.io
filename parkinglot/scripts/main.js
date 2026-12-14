@@ -9,7 +9,8 @@ let platformClient = PlatformClient.ApiClient.instance;
 
 // OAuth
 let redirectUri = window.location.origin + window.location.pathname;
-const clientId = 'a6ff82f4-0296-4f05-9a4f-b81a7edaa22e';
+const clientId = '1da5ad3b-5250-49c9-97c5-6cddea1e48be';
+//const clientId = 'a6ff82f4-0296-4f05-9a4f-b81a7edaa22e';
 //let codeVerifier = platformClient.generatePKCECodeVerifier(128);
 //let codeChallenge = await platformClient.computePKCECodeChallenge(codeVerifier);
 
