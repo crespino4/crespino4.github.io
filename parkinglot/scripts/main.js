@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "usePopup": appParams.gcUsePopupAuth === 'true',
             "popupTimeout": appParams.gcPopupAuthTimeout ? appParams.gcPopupAuthTimeout * 1000 : 30000,
             "autoClosePopup": true,
-            "autoClosePopupDelay": 7000,
+            "autoClosePopupDelay": 20000,
             "popupTarget": "_blank",
             "popupWindowFeatures": `width=600,height=600,left=${popupLeft},top=${popupTop}`,
             "notifyPopup": true,
