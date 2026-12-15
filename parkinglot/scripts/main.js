@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    //platformClient.setPersistSettings(true, 'parkinglot');
+    platformClient.setPersistSettings(true, 'parkinglot');
     platformClient.setEnvironment(clientApp.gcEnvironment);
 
     // PKCE & Popup Auth Setup
