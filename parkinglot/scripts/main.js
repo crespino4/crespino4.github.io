@@ -313,7 +313,26 @@ function retryAuth(){
     window.location.href = originalUrl;
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+async function waitForUIReady() {
+    // Wait for the page and its dependent resources.
+    if (document.readyState !== 'complete') {
+        await new Promise(resolve => {
+            window.addEventListener('load', resolve, { once: true });
+        });
+    }
+
+    // Wait for fonts.
+    await document.fonts.ready;
+
+    // Allow the browser an opportunity to render.
+    await new Promise(resolve => {
+        requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
 
     originalUrl = window.location.href;
 
@@ -341,7 +360,6 @@ document.addEventListener('DOMContentLoaded', function () {
         gcHostOrigin: appParams.gcHostOrigin,
         gcTargetEnv: appParams.gcTargetEnv
     });
-
 
     platformClient.setPersistSettings(true, 'parkinglot');
     platformClient.setEnvironment(clientApp.gcEnvironment);
@@ -394,6 +412,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // We don't want to popup the auth window until our init overlay has time to display
+    await waitForUIReady();
+    
     platformClient.loginPKCEGrant(clientId, redirectUri, { state: integrationQueryString })
         .then((data) => {
             console.log(data);
