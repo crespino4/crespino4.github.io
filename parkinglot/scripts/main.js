@@ -305,6 +305,9 @@ function parseAppParameters(queryString) {
 function retryAuth(){
     document.getElementById('auth-title').style.display = '';
     document.getElementById('auth-spinner').style.display = '';
+    const errorEl = document.getElementById('auth-error-msg');
+    errorEl.textContent = '';
+    errorEl.style.display = 'none';
     document.getElementById('auth-popup-msg').style.display = 'none';
     document.getElementById('retry-auth').style.display = 'none';
     window.location.href = originalUrl;
@@ -355,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function () {
             "usePopup": appParams.gcUsePopupAuth === 'true',
             "popupTimeout": appParams.gcPopupAuthTimeout ? appParams.gcPopupAuthTimeout * 1000 : 30000,
             "autoClosePopup": true,
-            "autoClosePopupDelay": 1000,
+            "autoClosePopupDelay": 7000,
             "popupTarget": "_blank",
             "popupWindowFeatures": `width=600,height=600,left=${popupLeft},top=${popupTop}`,
             "notifyPopup": true,
@@ -408,6 +411,10 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch((err) => {
             console.log(err);
+            const errMsg = err?.message || err?.error_description || err?.error || String(err);
+            const errorEl = document.getElementById('auth-error-msg');
+            errorEl.textContent = errMsg;
+            errorEl.style.display = '';
             document.getElementById('auth-title').style.display = 'none';
             document.getElementById('auth-spinner').style.display = 'none';
             document.getElementById('auth-popup-msg').style.display = '';
