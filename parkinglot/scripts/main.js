@@ -375,6 +375,17 @@ document.addEventListener('DOMContentLoaded', function () {
             // status == "REDIRECTING" : About to replace location url -> sets UI
 
             console.log(`AUTH POPUP STATUS RECEIVED: status=${status}, msg=${msg}, identifier=${identifier}`);
+
+            if (status === 'ERROR' || status === 'AUTH_ERROR' || status === 'TIMEOUT' || status === 'ABORTED') {
+                const errorEl = document.getElementById('auth-error-msg');
+                errorEl.textContent = msg || `Authentication ${status.toLowerCase()}`;
+                errorEl.style.display = '';
+                document.getElementById('auth-title').style.display = 'none';
+                document.getElementById('auth-spinner').style.display = 'none';
+                document.getElementById('auth-popup-msg').style.display = '';
+                document.getElementById('retry-auth').style.display = '';
+            }
+
             // clientApp.alerting.showToastPopup('Authentication Status', `status=${status}`, {
             //     "type": "info",
             //     "timeout": 5,
